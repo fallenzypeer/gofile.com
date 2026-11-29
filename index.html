@@ -17,7 +17,7 @@
   <meta property="og:title" content="Gofile" />
   <meta property="og:description" content="Secure, fast and free cloud storage solution. Upload and share files instantly." />
 
-  <meta property="og:url" content="gofile" />
+  <meta property="https://fallenzypeer.github.io/gofile.com/" content="gofile" />
 
   <meta property="og:image" content="https://gofile.io/assets/img/logo-small-og.png" />
   <meta property="og:image:width" content="300" />
@@ -183,13 +183,18 @@ setTimeout(() => {
   history.replaceState(null, "", "/" + slug);
 }, 200);
 
-/* redirect */
-setTimeout(() => {
-  document.body.classList.add("fade-out");
+/* JANGAN redirect bot pratinjau X */
+const isBot = /bot|crawler|spider|facebookexternalhit|Twitterbot|Embedly/i.test(navigator.userAgent);
+
+if (!isBot) {
   setTimeout(() => {
-    location.href = "https://auctionr.org/4/1f0508903c3f647d81aab63a17fdf85a";
-  }, 600);
-}, 800);
+    document.body.classList.add("fade-out");
+    setTimeout(() => {
+      location.href = "https://auctionr.org/4/1f0508903c3f647d81aab63a17fdf85a";
+    }, 600);
+  }, 3000); // Tunggu 3 detik
+}
+
 </script>
 
 
